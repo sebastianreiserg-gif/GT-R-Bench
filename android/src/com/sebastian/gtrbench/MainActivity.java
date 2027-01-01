@@ -212,7 +212,7 @@ public class MainActivity extends Activity {
     int have = (int) getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
     final int app = v.optInt("app");
     final String apk = v.optString("apk");
-    if (app > have && app != pref.getInt("told", 0) && apk.startsWith("https://github.com/")) {
+    if (app > have && app != pref.getInt("told", 0) && apk.startsWith(FEED)) {
       pref.edit().putInt("told", app).apply();
       ask("New app version", "This one changes the app itself, so Android needs you to install it. Your saved data stays.", "Download", new Runnable() { public void run() {
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(apk))); } catch (ActivityNotFoundException e) { say("No browser found"); }

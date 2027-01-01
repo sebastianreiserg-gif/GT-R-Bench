@@ -16,6 +16,7 @@ h=h.replace('<script type="application/json" id="bodydata">',()=>'<script>global
 const br=fs.readFileSync('tools/bridge.js','utf8'),a=`<script>${save}</script>`;if(h.split(a).length!=2)throw 'bridge';h=h.replace(a,()=>a+`<script>${br}</script>`);
 const git=c=>execSync('git '+c).toString().trim(),num=+git('rev-list --count HEAD')+(git('status --porcelain')?1:0);
 fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');fs.writeFileSync('dist/index.html',h);
+if(fs.existsSync('android/release/GT-R_Bench.apk'))fs.copyFileSync('android/release/GT-R_Bench.apk','dist/GT-R_Bench.apk');
 const buf=Buffer.from(h);let notes='';try{notes=git('log -1 --format=%s')}catch{}
 fs.writeFileSync('dist/version.json',JSON.stringify({build:num,size:buf.length,sha256:createHash('sha256').update(buf).digest('hex'),notes,app:APP.versionCode,apk:APP.apk},null,1));
 console.log("build",num,(buf.length/1e6).toFixed(2),'MB');

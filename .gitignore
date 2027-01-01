@@ -9,3 +9,4 @@ android/assets/
 dist-check.png
 key.pass
 *.idsig
+!android/release/*.apk

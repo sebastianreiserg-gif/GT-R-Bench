@@ -6,6 +6,6 @@ Interactive 3D model and build guide for a Superlite GT-R, as a web page and an 
 
 - `site/` the model and pages
 - `tools/` build and start-up check (`npm ci`, `npm run build`, `npm run smoke`)
-- `android/` the app shell. Only changes here need a new APK: raise `versionCode` in both `AndroidManifest.xml` and `app.json`, run `npm run build && android/make.sh`, and attach the APK to a new release.
+- `android/` the app shell. Only changes here need a new APK: raise `versionCode` in both `AndroidManifest.xml` and `app.json`, run `npm run build && android/make.sh`, copy the APK to `android/release/` and push.
 
 The signing key is not in this repo. Keep it private: Android only accepts app updates signed with the same key.
