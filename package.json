@@ -4,8 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
-    "smoke": "node tools/smoke.mjs",
-    "release": "node tools/build.mjs release && node tools/smoke.mjs"
+    "smoke": "node tools/smoke.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "6.0.1",

@@ -19,5 +19,3 @@ fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');fs.writeFileS
 const buf=Buffer.from(h);let notes='';try{notes=git('log -1 --format=%s')}catch{}
 fs.writeFileSync('dist/version.json',JSON.stringify({build:num,size:buf.length,sha256:createHash('sha256').update(buf).digest('hex'),notes,app:APP.versionCode,apk:APP.apk},null,1));
 console.log("build",num,(buf.length/1e6).toFixed(2),'MB');
-// npm run release: put the built page where GitHub Pages serves it
-if(process.argv[2]=='release')for(const f of['index.html','version.json'])fs.copyFileSync('dist/'+f,f);
