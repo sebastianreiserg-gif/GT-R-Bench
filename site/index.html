@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GT-R build bench</title>
+<meta name="claude:search" content="Interactive 3D model of a Superlite GT-R kit car build. Run a cutaway Ford Coyote or Viper V10 with moving pistons, valves and cams with a Graziano transaxle, rear or side exhaust, open the doors and clams, measure any two points, follow a 36-step build guide, lower the windows, take the roof off, trace every wiring circuit and view drawings of custom fabricated parts. White car on a concrete studio floor. Also a kit-car CAD viewer, assembly manual and wiring diagram.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<main id="stage"><canvas id="cv" aria-label="3D model of the car. Drag to orbit, pinch to zoom, tap a part."></canvas>
+  <header><h1>Superlite GT-R</h1><p id="cfg"></p></header>
+  <div id="load"><b id="loadt">Loading the body scan</b><i><u id="bar"></u></i></div>
+  <nav id="tools" aria-label="View tools">
+    <button id="tMeasure" aria-pressed="false">Measure</button><button id="tSlice" aria-pressed="false">Slice</button><button id="tBody">Body</button><button id="tHome">Reset</button>
+  </nav>
+  <div id="spin" hidden></div><div id="cross" hidden></div>
+  <div id="mbar" hidden></div>
+  <div id="vbar" role="status" hidden></div>
+  <div id="sbar" hidden><label for="sAx">Cut</label><select id="sAx"><option value="x">side to side</option><option value="z">front to back</option><option value="y">top down</option></select><input type="range" id="sPos" min="0" max="1000" value="500" aria-label="Slice position"><span id="sVal"></span></div>
+  <div id="demo" role="status" hidden></div>
+  <div id="cmpl" hidden><b>Fixed roof</b><b>Removable roof</b></div>
+  <div id="tags"></div><p id="hit" role="status" hidden></p>
+</main>
+<aside id="panel"><button id="grip" aria-label="Resize panel"></button>
+  <section id="sel" hidden></section>
+  <div id="body" tabindex="-1"></div>
+  <nav id="tabs"><button data-t="car">Car</button><button data-t="engine">Engine</button><button data-t="build">Build</button><button data-t="wiring">Wiring</button><button data-t="custom">Custom</button><button data-t="parts">Parts</button></nav>
+</aside>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.1/build/index.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>

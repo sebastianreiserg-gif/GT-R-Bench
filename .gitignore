@@ -1,0 +1,10 @@
+node_modules/
+dist/
+android/out/
+android/assets/
+*.apk
+# The signing key must never be in the repo.
+*.jks
+*.keystore
+dist-check.png
+key.pass

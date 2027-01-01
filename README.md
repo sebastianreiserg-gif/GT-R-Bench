@@ -1,0 +1,11 @@
+# GT-R Bench
+
+Interactive 3D model and build guide for a Superlite GT-R, as a web page and an Android app.
+
+**How updates work.** Push a change to `main`. GitHub builds the page, opens it in a browser to check that it starts, and puts it online. The phone app looks for a newer build when you open it, downloads it, and offers to switch. If a new version fails to start three times in a row, the app goes back to the one it was installed with.
+
+- `site/` the model and pages
+- `tools/` build and start-up check (`npm ci`, `npm run build`, `npm run smoke`)
+- `android/` the app shell. Only changes here need a new APK: raise `versionCode` in both `AndroidManifest.xml` and `app.json`, run `npm run build && android/make.sh`, and attach the APK to a new release.
+
+The signing key is not in this repo. Keep it private: Android only accepts app updates signed with the same key.

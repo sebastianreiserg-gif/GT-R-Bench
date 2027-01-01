@@ -1,0 +1,14 @@
+{
+  "name": "gt-r-bench",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node tools/build.mjs", "smoke": "node tools/smoke.mjs" },
+  "dependencies": {
+    "@fontsource/barlow": "6.0.1",
+    "@fontsource/barlow-condensed": "6.0.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.49.0",
+    "three": "0.170.0",
+    "three-mesh-bvh": "0.9.1"
+  }
+}

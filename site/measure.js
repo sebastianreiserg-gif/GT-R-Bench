@@ -1,0 +1,28 @@
+// What to measure on the real car, most important first. [id, group, what, how, model value in inches or null, what depends on it, engine]
+export const MEAS=[
+ ['wb','A','Wheelbase, both sides','Hub center to hub center with the wheels straight.',107,'Everything: the whole model is scaled to it'],
+ ['eng','A','Bell-housing face to front of crank pulley','Straightedge across the pulley, square to the engine.',null,'Bulkhead recess, tank and engine mounts. The Coyote is about 27 in here and the V10 about 29.5 in, both estimates'],
+ ['bulk','A','Rear cabin wall to front of engine','Engine bolted to the transaxle, transaxle in its mounts.',null,'Whether the wall can stay uncut'],
+ ['cagec','A','Roof bars, center to center','Measure at the windshield bar and again at the main hoop.',16,'Roof rails, bar covers and every roof bracket'],
+ ['caged','A','Cage tube diameter','Calipers, on bare tube.',1.75,'All clamps and covers'],
+ ['cagez','A','Windshield bar to main hoop','Center to center, on the car’s centerline.',25.8,'Center roof panel, rails and headliner'],
+ ['roofgap','A','Top of roof bar to underside of roof','At the front, middle and back of each bar.',null,'Whether rails and door-top tongues fit. The model has 2.9 in front, 2.0 middle, 1.8 back'],
+ ['whl','A','Wheel to brake caliper','With the real wheel on, spin it by hand.',.46,'Your wheel order. Measure before tires go on'],
+ ['tir','A','Front tire to fender, steering straight','At ride height, then with the suspension pushed up.',.6,'Tire size and wheel offset'],
+ ['rec','B','Dash recess: length','Widest point inside the rim.',26.3,'Gauge plate C24'],
+ ['rech','B','Dash recess: height over the small gauges','Inside the rim.',4.85,'Gauge plate C24. I scaled this from one photo'],
+ ['recl','B','Dash recess: height at the speedometer','Inside the rim.',6.1,'Gauge plate C24'],
+ ['gau','B','Gauge body and bezel diameters','Calipers on all seven gauges.',null,'Hole sizes in C24. The model uses 2.6 in and 4 to 4.4 in'],
+ ['lip','B','Flat height of the lip under the recess','Where a straight ruler sits flush.',1.9,'Five 1/2 in toggle holes'],
+ ['col','B','Steering column to dash, all round','Column bolted in at the height you like.',null,'Column clamp and gauge plate'],
+ ['cab','B','Top of shift cables above the tunnel','At the shifter, middle and rear wall.',1.3,'Depth of the storage box C41. It rises to about 2.4 in at the back'],
+ ['shft','B','Shift knob to screen, in 3rd gear','Tape a cardboard screen in place and run through every gear.',6.4,'Shifter and screen position, before the console is cut'],
+ ['cupd','B','Top of A/C and heater hoses above the tunnel','On the passenger side, behind the shifter.',1.6,'Depth of the cup holders'],
+ ['seat','B','Gap between the two seats','Seats bolted where you want them.',null,'Console width: 11.4 in here'],
+ ['head','B','Top of your head to the roof lining','Sitting normally, belts tight. Repeat with a helmet.',1.2,'Every headliner, and whether you can wear a helmet'],
+ ['tubr','B','Tub roof panel to roof skin','Before you paint or trim it.',null,'Headliner fit, or where to cut for the removable roof'],
+ ['door','B','Door glass to inside of door','Closest point with the glass down.',.39,'Window motors and tracks'],
+ ['splt','C','Splitter to ground at ride height','Full tank, driver in the seat.',null,'Whether you need the front lift'],
+ ['clam','C','Rear clam to engine, closed','Modeling clay on the highest parts, shut the clam, then measure the clay.',null,'Safe clearance. The model has 2.6 in for the Coyote, 1.9 in for the Whipple lid and 3.4 in for the V10. The Whipple height came from a photo, so check that one first'],
+];
+export const MG={A:['Before you have any part made','x'],B:['Before the dash, console and trim',''],C:['Before paint and driving','']};
