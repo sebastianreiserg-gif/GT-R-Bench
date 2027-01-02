@@ -107,6 +107,7 @@ export const SHEET=[
 export const ORDER=[
  ['Transaxle: change to Graziano','You have chosen it, but the sheet still says None and the total leaves it out. The Graziano notes put it at about $10,000 at that time. Say whether you want the V8 or V10 gear set, because the axle flanges differ.','stop'],
  ['Adapter plate: None','The Transaxle Completion Kit does not include it. For the Coyote, add Superlite’s plate. For the Viper, it is the custom plate on the Custom tab, and the flywheel has to be made with it.','stop'],
+ ['Gearbox drop gear','The stock R8 V8 ratios are short for these engines, most of all the V10, which would run out of revs near 150 mph. Ask what a taller drop gear costs and do it before the gearbox goes in. See Performance on the Car tab.','ask'],
  ['Side exhaust: price TBD','$76,885 excludes it. The documented owner saw the quoted exhaust rise about 250% and cancelled it.','stop'],
  ['Completion kit is engine-specific','The flywheel in the kit is cut for one crank. Tell them Coyote or Viper before they ship.','stop'],
  ['Engine, ECU and controls','Not on the sheet. “Engine: Fuel System Kit” is pumps and filters only.','stop'],

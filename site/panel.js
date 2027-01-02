@@ -17,7 +17,7 @@ export function thicken(d,th=()=>TH,soft){
   const on=Array.from({length:m},()=>[]);for(let i=0;i<n;i++)on[W[i]].push(i);
   const nb=Array.from({length:m},()=>new Set);for(const t of T){const a=W[idx[t]],b=W[idx[t+1]],c=W[idx[t+2]];nb[a].add(b).add(c);nb[b].add(a).add(c);nb[c].add(a).add(b)}
   const sf=Uint8Array.from({length:n},(_,i)=>soft&&soft(pos[i*3],pos[i*3+1],pos[i*3+2])?1:0);
-  for(let it=0;it<(soft?50:12);it++){const M=new Float32Array(n*3);for(let i=0;i<n;i++){const o=i*3;if(it>11&&!sf[i]){M[o]=N[o];M[o+1]=N[o+1];M[o+2]=N[o+2];continue}let x=N[o]*2,y=N[o+1]*2,z=N[o+2]*2;
+  for(let it=0;it<(soft?50:12);it++){const M=new Float32Array(n*3);for(let i=0;i<n;i++){const o=i*3;if((it>11||d.fine)&&!sf[i]){M[o]=N[o];M[o+1]=N[o+1];M[o+2]=N[o+2];continue}let x=N[o]*2,y=N[o+1]*2,z=N[o+2]*2;
       const add=(j,w)=>{const k=j*3,c=N[k]*N[o]+N[k+1]*N[o+1]+N[k+2]*N[o+2];if(sf[i]||c>.94){if(!sf[i])w*=(c-.94)/.06;x+=N[k]*w;y+=N[k+1]*w;z+=N[k+2]*w}};
       for(const j of on[W[i]])if(j!=i)add(j,2);const w=i=>{let s=0,b=-1,q=-2;for(const j of on[i]){const k=j*3,c=N[k]*N[o]+N[k+1]*N[o+1]+N[k+2]*N[o+2];if(c>q){q=c;b=j}}return b};for(const v of nb[W[i]])add(w(v),1);
       M[o]=x;M[o+1]=y;M[o+2]=z;unit(M,o)}N=M}

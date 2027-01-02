@@ -82,7 +82,7 @@ vec4 livery(vec3 p,vec3 n,vec3 base){           // rgb, metalness
       float r=min(poly5(s,vec2[5](vec2(8.,16.6),vec2(43.,19.2),vec2(63.,20.4),vec2(47.5,7.),vec2(8.,5.))),p.y-(10.+.055*(p.z-50.)));
       float b=poly12(s,vec2[12](vec2(8.,18.6),vec2(43.,21.4),vec2(73.5,26.4),vec2(65.5,17.6),vec2(74.,18.),vec2(64.,14.5),vec2(100.,16.4),vec2(100.,13.),vec2(51.3,10.3),vec2(64.6,21.2),vec2(43.,19.6),vec2(8.,17.)));
       float k=cv(b);c=mix(c,cBlk,k);m*=1.-k;w=cv(r-.5);c=mix(c,cWht,w);m*=1.-w;k=cv(r);c=mix(c,cR40,k);
-    }else if(p.z>=100.&&side){float l=16.+.42*(p.z-118.),f=onS(p.y-l,vec3(0.,1.,-.42),n);
+    }else if(p.z>=100.&&(side||(n.z<.7&&ax>30.1&&p.z<131.6+max(0.,p.y-13.)*.62))){float l=16.+.42*(p.z-118.),f=onS(p.y-l,vec3(0.,1.,-.42),n);
       float k=cv(f-1.7);c=mix(c,cBlk,k);m*=1.-k;w=cv(f-.5);c=mix(c,cWht,w);m*=1.-w;c=mix(c,cR40,cv(f));
     }else if(p.z<-8.){float f=onS(p.y-9.4,vec3(0.,1.,0.),n);
       float k=cv(f-1.7);c=mix(c,cBlk,k);m*=1.-k;w=cv(f-.5);c=mix(c,cWht,w);m*=1.-w;c=mix(c,cR40,cv(f));}
