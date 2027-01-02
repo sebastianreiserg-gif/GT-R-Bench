@@ -10,7 +10,7 @@ export const LIVT={
  heritage:'After the 2006 Ford GT Heritage Edition: light blue, orange nose and center stripe with a thin dark edge, blank white roundels as Ford delivered it. Paint names to order by: Heritage Blue, Ford code GL (BASF WH738989), and Epic Orange (BASF WH731465). Owners’ forum numbers, so check them with the paint shop. No screen values are published for them, so the shades here are matched by eye.',
  r40:'After Robertson Racing’s number 40 Ford GT-R: silver #C0C0C0, red lower sides, black slashes, white number boards and dark wheels. Redrawn by eye from photos of a scale model. Sponsor and team logos are left off.',
  fenrir:'Your GT40 livery, moved onto this body: silver #C0C0C0, red #FF2400, black #000000, red wheels, no number circles. The silver has a glossy metallic finish. The red side line clears this car’s wheel arches and headlights, then comes down behind the rear wheel, turns the corner and runs straight across the tail under the lamps.',
- badger:'Your coat of arms as a Le Mans paint job, in the codes from your flat shield art: blue #0F47AF, red #DA121A, gold #FCDD09. The silver is your pale gray #D5D8DA with a metallic finish, because heraldry treats silver and white as the same color. Seen from above, the red stripe and the band over the roof make the Latin cross potent, with a closed bar at each end and the foot at the nose. A gold pinstripe runs inside the red. The three equal lines on each side are the Trinity. They climb with the blue and run to the edge of the tail. Your thunderbolt is there too, drawn the way heralds do it: flat gold on the blue, hard angles and barbed points.'};
+ badger:'Your coat of arms as a Le Mans paint job, in the codes from your flat shield art: blue #0F47AF, red #DA121A, gold #FCDD09. The silver is your pale gray #D5D8DA with a metallic finish, because heraldry treats silver and white as the same color. Seen from above, the red stripe and the band over the roof make the Latin cross potent, with a closed bar at each end and the foot at the nose. A gold pinstripe runs inside the red. The three equal lines on each side are the Trinity. They climb with the blue and each comes to its own point at the edge of the tail. Your thunderbolt is there too, as a forked lightning streak, tone on tone in the blue ahead of the rear wheel.'};
 export const LIVW={photo:[0x6a645d,.42,.9],white:[0xd9dbdd,.24,.9],heritage:[0xd9dbdd,.24,.9],r40:[0x3a3d42,.35,.75],fenrir:[0xff2400,.32,.1],badger:[0x2b3038,.28,.85]};
 export const HASNUM=k=>k=='heritage'||k=='r40';
 // smooth curve through points, baked to a table
@@ -19,20 +19,23 @@ const SIDE=table([[-46,16.6],[-32,16.7],[-26,17.6],[-19,21.2],[-13,25],[-6,27.8]
 const NOSE_F=table([[0,42],[6.3,30],[6.9,24.6],[7.9,23.1],[10,21.6],[13,19.9],[17,18.1],[22,17],[27,16.6],[31,16.6],[40,16.6]],0,40,81);
 const NOSE_H=table([[0,40],[6.4,30],[7,25],[8,22.6],[10,20],[13,18],[17,16.6],[21,15.7],[26,15.1],[40,15]],0,40,81);
 // coat of arms: the edge of the blue climbs along the side, front wheel to tail (height by z)
-const MY=table([[-46,15.2],[-8,15.2],[8,7.6],[20,8.6],[36,10.6],[52,13.4],[66,16.8],[78,20.6],[88,24.6],[95,27.4],[103,30],[111,30.9],[118,30.1],[125,28.9],[132,28.05],[138,28],[146,28]],-46,146,193);
+const MY=table([[-46,15.2],[-8,15.2],[4,9.3],[14,9.35],[21.3,9.55],[29,10.35],[36,11.5],[52,14.5],[66,17.9],[78,21.6],[88,25.2],[95,27.7],[103,30],[111,30.9],[118,30.1],[125,28.9],[132,28.05],[138,28],[146,28]],-46,146,193);
 // all curve data sits in one small texture: phones may allow only 224 shader constants
 const DATA=(()=>{const a=new Float32Array(256*2*4);for(let i=0;i<193;i++){a[i*4]=SIDE[i];a[(256+i)*4]=MY[i]}for(let i=0;i<81;i++){a[i*4+1]=NOSE_F[i];a[i*4+2]=NOSE_H[i]}const t=new THREE.DataTexture(a,256,2,THREE.RGBAFormat,THREE.FloatType);t.needsUpdate=true;return t})();
 const ARCT=(()=>{const t=new THREE.DataTexture(Uint16Array.from(ARC.v,v=>THREE.DataUtils.toHalfFloat(v/16)),ARC.nu,ARC.nz+ARC.nb,THREE.RGFormat,THREE.HalfFloatType);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t})();
 const U={uDat:{value:DATA},uArc:{value:ARCT},uLiv:{value:0},uNum:{value:1},
  cBlue:{value:new THREE.Color(0x62bfdd)},cOra:{value:new THREE.Color(0xf0501a)},cNavy:{value:new THREE.Color(0x10202c)},
  cSil:{value:new THREE.Color(0xc0c0c0)},cRed:{value:new THREE.Color(0xff2400)},cR40:{value:new THREE.Color(0xc4161f)},cAz:{value:new THREE.Color(0x0f47af)},cMan:{value:new THREE.Color(0xd5d8da)},cInk:{value:new THREE.Color(0x0c1f3f)},cGold:{value:new THREE.Color(0xfcdd09)},cGul:{value:new THREE.Color(0xda121a)},cBlk:{value:new THREE.Color(0x000000)},cPh:{value:new THREE.Color(.006,.022,.42)},cWht:{value:new THREE.Color(0xf4f4f1)}};
-// lightning bolts: long strokes forward, short strokes back, a barbed head. [z, height, thickness] from the tail end
-const bolt=(C,T,w,l)=>{const n=C.length,a=C[n-1],L=Math.hypot(T[0]-a[0],T[1]-a[1]),u=[(T[0]-a[0])/L,(T[1]-a[1])/L],q=[T[0]-u[0]*l,T[1]-u[1]*l],r=[q[0]-u[0]*l*.34,q[1]-u[1]*l*.34],h=a[2]/2;
- return[...C.slice(0,-1).map(p=>[p[0],p[1]+p[2]/2]),[q[0],q[1]+h],[r[0],r[1]+w],T,[r[0],r[1]-w],[q[0],q[1]-h],...C.slice(0,-1).reverse().map(p=>[p[0],p[1]-p[2]/2])]};
-const BA=bolt([[91,19,.4],[63,14.1,2.3],[71.5,11.1,2.2],[42,9.2,2],[50.5,6.8,1.9],[30,6.2,1.3]],[21,5.9],1.9,5.4),BB=bolt([[90,13.2,.4],[71,8.3,1.7],[78.5,6.5,1.6],[63,5.7,1.1]],[55,5.2],1.5,4.6);
+// lightning: a zigzag with sharp mitred corners, and two forks that grow out of its lower points. [z, height, half width]
+const LM=[[25,4.9,0],[44,8.8,.5],[41.5,6.25,.55],[60.5,12.3,.66],[57.8,9.3,.68],[75.5,16.4,.68],[72.7,12.5,.64],[87.3,21.2,.5],[85,17.8,.4],[95.3,25.9,0]];
+const edge=(C,g)=>C.map((p,i)=>{const a=C[Math.max(0,i-1)],b=C[Math.min(C.length-1,i+1)],u=(x,y)=>{const l=Math.hypot(y[0]-x[0],y[1]-x[1])||1;return[(y[0]-x[0])/l,(y[1]-x[1])/l]},e=i?u(a,p):u(p,b),f=i<C.length-1?u(p,b):e,n=[-e[1]-f[1],e[0]+f[0]],l=Math.hypot(...n)||1,k=g*p[2]/Math.max(.3,(n[0]*-e[1]+n[1]*e[0])/l);return[p[0]+n[0]/l*k,p[1]+n[1]/l*k]});
+const UP=edge(LM,1),LO=edge(LM,-1),BM=[...UP,...LO.slice(1,-1).reverse()];
+const along=(a,b,t)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[a[0]+(b[0]-a[0])*t/l,a[1]+(b[1]-a[1])*t/l]};
+// a fork starts on the lower corner itself: one edge leaves from the very point, the other from the main bolt's edge just behind it
+const fork=(i,ez,ey)=>{const c=LO[i],r=along(c,LO[i+1],2.6),x=c[0],y=c[1],a=(ez-x)/18.6,h=(y-ey)/4.75,q=(u,v)=>[x+u*a,y-v*h];return[r,q(11.4,1.15),q(8.9,2.75),[ez,ey],q(6.9,3.05),q(9.1,1.6),c,[(c[0]+r[0])/2+.1,(c[1]+r[1])/2+.55]]},BF=fork(4,79.5,4.7),BG=fork(6,88.6,6.6);   // tips stay about 4 in from the wheel opening and 2 in above the bottom edge
 const gl=(n,A)=>`const vec2 ${n}[${A.length}]=vec2[${A.length}](${A.map(p=>`vec2(${p.map(v=>v.toFixed(3)).join(',')})`).join(',')});`;
 const DEF=`
-varying vec3 vCar;varying vec3 vCn;
+varying vec3 vCar;varying vec3 vCn;varying float vLow;
 uniform int uLiv;uniform float uNum;uniform highp sampler2D uDat;uniform highp sampler2D uArc;
 #define DAT(I,R) texelFetch(uDat,ivec2(I,R),0)
 
@@ -50,10 +53,11 @@ float rbox(vec2 p,vec2 h,float r){vec2 q=abs(p)-h+r;return length(max(q,0.))+min
 #define POLY(NAME,CNT) float NAME(vec2 p,vec2 v[CNT]){float d=dot(p-v[0],p-v[0]),s=1.;for(int i=0,j=CNT-1;i<CNT;j=i,i++){vec2 e=v[j]-v[i],w=p-v[i];vec2 b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.);d=min(d,dot(b,b));bvec3 c=bvec3(p.y>=v[i].y,p.y<v[j].y,e.x*w.y>e.y*w.x);if(all(c)||all(not(c)))s=-s;}return s*sqrt(d);}
 POLY(poly5,5)
 POLY(poly12,12)
-POLY(boltA,${BA.length})
-POLY(boltB,${BB.length})
-${gl('BA',BA)}
-${gl('BB',BB)}
+POLY(boltM,${BM.length})
+POLY(boltF,${BF.length})
+${gl('BM',BM)}
+${gl('BF',BF)}
+${gl('BG',BG)}
 vec2 tabM(float z){float t=clamp(z+46.,0.,191.99);int i=int(t);float a=DAT(i,1).r,b=DAT(i+1,1).r;return vec2(mix(a,b,t-float(i)),b-a);}
 float forty(vec2 p){float a=min(seg(p,vec2(-1.2,-4.),vec2(-1.2,4.)),min(seg(p,vec2(-1.2,4.),vec2(-5.,-1.6)),seg(p,vec2(-5.,-1.6),vec2(-.1,-1.6))))-.72;float b=abs(rbox(p-vec2(3.2,0.),vec2(2.05,4.),2.05))-.72;return min(a,b);}
 vec2 arc(vec3 p){vec2 s=vec2(104.,164.);vec2 a=texture(uArc,vec2((p.y+32.-abs(p.x))*2.+.5,clamp(p.z-78.,0.,63.)+.5)/s).rg,b=texture(uArc,vec2((p.y-4.)*2.+.5,64.+clamp(p.z-2.,0.,99.)+.5)/s).rg;return mix(b,a,smoothstep(82.,92.,p.z));}
@@ -114,16 +118,18 @@ vec4 livery(vec3 p,vec3 n,vec3 base){           // rgb, metalness
     c=cMan;m=.62;float k,d=9.;vec2 M=tabM(p.z);
     bool tl=p.z>126.&&((rear&&(p.z>135.||p.y<27.4))||(p.y<27.3&&ax<31.));   // the whole tail face is blue, up to the crease along its top
     if(tl)d=-9.;
-    else if(p.z<-6.)d=onS(p.y-15.2,vec3(0.,1.,0.),n);
+    else if(p.z<-6.)d=9.;
     else if(ax>28.||(p.z>97.&&ax>21.&&p.y>24.))d=mix((p.y-M.x)/sqrt(1.+M.y*M.y),onS(p.y-M.x,vec3(0.,1.,-M.y),n),smoothstep(74.,102.,p.z));
     else if(p.y<14.)d=-9.;
-    if(!tl&&(p.z>90.?ax>16.&&p.y>19.:p.z>12.&&ax>28.))d=arc(p).x;   // over the fender, measured along the skin
+    if(!tl&&(p.z>90.?ax>16.&&p.y>19.:p.z>12.&&ax>28.))d=mix(p.y-M.x,arc(p).x,smoothstep(20.,36.,p.z));
+    if(vLow>.5)d=-9.;else if(p.z<20.&&p.z>8.)d=max(d,.9);   // nose and side skirts are blue right up to their seams   // over the fender, measured along the skin
     if(ax>38.&&p.y>27.5&&p.z>17.&&p.z<45.)d=9.;   // mirrors
     k=cv(d);c=mix(c,cAz,k);m=mix(m,.35,k);
-    if(side&&p.z>18.&&p.z<100.){                 // lightning as heralds draw it: flat gold, hard angles, barbed points
-      float b=min(boltA(p.zy,BA),boltB(p.zy,BB));b=max(b,d+.55);
-      k=cv(b-.34);c=mix(c,cInk,k*.55);k=cv(b);c=mix(c,cGold*1.3,k);m=mix(m,.1,k);}
-    if(!tl&&p.z>4.&&ax>(p.z<92.?32.5:16.)){float g=smoothstep(86.,138.,p.z),w=mix(1.,.62,g),o=mix(4.8,3.6,g),e=4.8+(d-o)/w,t=(min(abs(e-2.2),min(abs(e-4.8),abs(e-7.4)))-.95)*w;k=cv(t);c=mix(c,cGul,k);m=mix(m,.1,k);c=mix(c,cGold,cv(t+.76*w));}   // three equal lines, side by side to the edge of the tail
+    if(side&&p.z>18.&&p.z<100.){                 // lightning, flat and tone on tone in the blue, every corner mitred to a point
+      float b=max(min(boltM(p.zy,BM),min(boltF(p.zy,BF),boltF(p.zy,BG))),d+.5);
+      k=cv(b-.2);c=mix(c,cInk,k*.4);k=cv(b);c=mix(c,mix(cAz,vec3(.5,.7,1.),.46),k);}
+    if(!tl&&p.z>4.&&ax>mix(32.5,16.,smoothstep(62.,80.,p.z))){float g=smoothstep(86.,138.,p.z),w=mix(1.,.62,g),o=mix(4.8,3.6,g),e=4.8+(d-o)/w,h=pow(clamp((140.2-p.z)/18.,0.,1.),.75);
+      float t=min(abs(e-2.2),min(abs(e-4.8),abs(e-7.4)))*w-.95*w*h;k=cv(t);c=mix(c,cGul,k);m=mix(m,.1,k);c=mix(c,cGold,cv(t+.76*w*h)*smoothstep(.12,.4,h));}   // three equal lines, evenly spaced, each narrowing to its own point at the edge of the tail
     // the car as a Latin cross potent, foot at the nose: stem, arms over the roof, a bar across each end
     const float hw=5.;float x=ax-hw;   // one width for every arm of the cross; just wide enough to take in the hood vent
     if(p.z<-25.){float h=p.y*2.1;x=max(ax-hw,33.8-h);x=min(x,max(ax-14.,max(33.8-h,h-39.)));}   // foot: closed bar, clear of the bumper
@@ -137,14 +143,14 @@ vec4 livery(vec3 p,vec3 n,vec3 base){           // rgb, metalness
 `;
 // sets the shader for the paint material; copies of it (highlight, cutaway) get the same hook
 export const paintHook=q=>{Object.assign(q.uniforms,U);
- q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 carp;varying vec3 vCar;varying vec3 vCn;').replace('#include <begin_vertex>','#include <begin_vertex>\nvCar=carp;vCn=normal;');
+ q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 carp;varying vec3 vCar;varying vec3 vCn;varying float vLow;').replace('#include <begin_vertex>','#include <begin_vertex>\nvCar=carp.xyz;vLow=carp.w;vCn=normal;');
  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\n'+DEF)
   .replace('#include <color_fragment>','#include <color_fragment>\nlivM=metalness;if(uLiv>0){vec4 lv=livery(vCar,normalize(vCn),diffuseColor.rgb);livM=lv.a;diffuseColor.rgb=lv.rgb*mix(.74,1.,smoothstep(.1,.5,livM));}\nif(!gl_FrontFacing)diffuseColor.rgb=vec3(.022,.023,.025);')
   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(!gl_FrontFacing)roughnessFactor=.9;else if(uLiv>0)roughnessFactor=mix(mix(.5,.36,smoothstep(.3,.6,livM)),.44,smoothstep(.85,.95,livM));')
   .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=gl_FrontFacing?livM:0.;')};
 // the deck louvers sit in the path of the center stripe: with the coat of arms the stripe is painted across their slats
 export const ventHook=q=>{q.uniforms.uLiv=U.uLiv;q.uniforms.cGul=U.cGul;q.uniforms.cGold=U.cGold;
- q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 carp;varying vec3 vCar;').replace('#include <begin_vertex>','#include <begin_vertex>\nvCar=carp;');
+ q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 carp;varying vec3 vCar;').replace('#include <begin_vertex>','#include <begin_vertex>\nvCar=carp.xyz;');
  q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vCar;uniform int uLiv;uniform vec3 cGul,cGold;')
   .replace('#include <color_fragment>','#include <color_fragment>\nif(uLiv==4){float x=abs(vCar.x)-5.,f=max(fwidth(x),1e-4);diffuseColor.rgb=mix(diffuseColor.rgb,cGul*.74,clamp(.5-x/f,0.,1.));diffuseColor.rgb=mix(diffuseColor.rgb,cGold*.74,clamp(.5-(abs(x+1.72)-.29)/f,0.,1.));}')};
 export function setLivery(k,num,whl){U.uLiv.value=N[k]??0;U.uNum.value=num?1:0;const w=LIVW[k]||LIVW.white;whl.color.set(w[0]);if(w[2]<.5)whl.color.multiplyScalar(.74);whl.roughness=w[1];whl.metalness=w[2]}
